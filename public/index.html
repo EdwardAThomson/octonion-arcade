@@ -20,6 +20,7 @@ section{margin:34px 0 20px}h2,h3{margin:0}h2{font-size:25px}h3{font-size:18px;ma
 .card{display:block;border-radius:15px;background:#201e2c;overflow:hidden;border:1px solid #343141;transition:transform .18s}
 .card:hover,.play:hover{transform:translateY(-4px);border-color:#ffe078}
 .card img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
+.shot{position:relative}.size{position:absolute;left:10px;top:10px;background:#100f19e6;color:#ffe078;font:bold 13px monospace;border-radius:7px;padding:5px 8px}.fits{display:block;margin-top:7px;color:#e4dcf2;letter-spacing:0;font-weight:400}
 .row{padding:16px}.row b{color:#ffe078}small{font-size:11px;letter-spacing:.4px}
 footer{margin:34px 0;border-top:1px solid #312e40;padding-top:20px;font-weight:400;letter-spacing:0}
 #player{position:fixed;inset:0;background:#0c0b14;display:flex;flex-direction:column}#player[hidden]{display:none}
@@ -33,7 +34,7 @@ iframe{width:100%;flex:1;border:0;min-height:0}#player section{margin:8px 14px}#
 <p>Thirty seconds. Three lanes. No brakes.</p>
 <a class=play href="#race">▶ &nbsp; Play now</a></div>
 <section><h2>All games</h2><nav><button aria-pressed=true>All</button><button>Browser</button><button>CastlePalm</button></nav></section>
-<div id=grid></div><footer>Browser sizes measure zipped games. CastlePalm sizes measure the cartridge alone. <a href="circuit/LICENSE.md">CastlePalm license ↗</a></footer></main>
+<div id=grid></div><footer>Browser sizes measure zipped games. CastlePalm sizes measure the cartridge alone. Phone photo taken as 3 MB. <a href="circuit/LICENSE.md">CastlePalm license ↗</a></footer></main>
 <div id=player hidden><section><button id=back>← Arcade</button><strong id=nameplate></strong><button id=restart>↻ Restart</button></section><div id=help></div></div>
 <script src="art.js"></script>
 <script>
@@ -44,10 +45,12 @@ const games=[
  ['flight','Air Mail','Flight','4.8 KiB','Fly through five rings in order. Steer with ← → or hold either side.'],
  ['circuit','Palm Circuit','CastlePalm','7.1 KiB','Drive with ↑, brake with ↓, steer with ← → or use the buttons. Follow the gold marker.']
 ]
+// A typical 12-megapixel phone photo is about 3 MB. Round down to the nearest five.
+const photo=3e6,fits=size=>Math.floor(photo/(parseFloat(size)*1024)/5)*5
 const player=document.querySelector('#player')
 function gallery(type){
  document.querySelector('#grid').innerHTML=games.filter(([id])=>!type||(id==='circuit')===(type===2)).map(([id,title,genre,size])=>
- '<a class=card href="#'+id+'"><img alt="" src="'+id+'/cover.'+(id==='dungeon-64k'?'jpg':'webp')+'"><div class=row><div><h3>'+title+'</h3><small>'+genre+' · '+size+'</small></div><b>▶</b></div></a>').join('')
+ '<a class=card href="#'+id+'"><div class=shot><img alt="" src="'+id+'/cover.'+(id==='dungeon-64k'?'jpg':'webp')+'"><span class=size>'+size+'</span></div><div class=row><div><h3>'+title+'</h3><small>'+genre+'<span class=fits>'+fits(size)+' per phone photo</span></small></div><b>▶</b></div></a>').join('')
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===type))
  document.querySelector('h2').textContent=['All games','Browser games','CastlePalm games'][type]
 }
