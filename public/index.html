@@ -37,7 +37,7 @@ section{margin:34px 0 20px}h2,h3{margin:0;letter-spacing:-.015em}h2{font-size:25
 .card{display:block;border-radius:12px;background:var(--surface);overflow:hidden;border:1px solid var(--border);transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
-.shot{position:relative}.size{position:absolute;left:10px;top:10px;background:#0e1118e6;color:#f2b84b;font:bold 13px var(--mono);border-radius:6px;padding:5px 8px}.fits{display:block;margin-top:7px;color:var(--text)}
+.shot{position:relative}.size{position:absolute;left:10px;top:10px;background:#0e1118e6;color:#f2b84b;font:bold 13px var(--mono);border-radius:6px;padding:5px 8px}
 .row{padding:16px}.row b{color:var(--accent)}small{font-size:11px}
 footer{margin:34px 0;border-top:1px solid var(--border);padding-top:20px}
 #player{position:fixed;inset:0;background:#0e1118;color:#eef0f5;display:flex;flex-direction:column}#player[hidden]{display:none}
@@ -53,7 +53,7 @@ iframe{width:100%;flex:1;border:0;min-height:0;color-scheme:light}#player sectio
 <p>Thirty seconds. Three lanes. No brakes.</p>
 <a class=play href="#race">▶ &nbsp; Play now</a></div>
 <section><h2>All games</h2><nav><button aria-pressed=true>All</button><button>Browser</button><button>CastlePalm</button></nav></section>
-<p class=note>Browser game sizes are the whole game, zipped: code, graphics and sound. For scale, a phone photo is about 3 MB.</p>
+<p class=note>Browser game sizes are the whole game, zipped: code, graphics and sound.</p>
 <div id=grid></div><footer><span>Palm Circuit's size is the cartridge alone. It also needs the shared CastlePalm runtime.</span><span class=links><a href="https://github.com/EdwardAThomson/octonion-arcade">Source on GitHub ↗</a><a href="circuit/LICENSE.md">CastlePalm license ↗</a></span></footer></main>
 <div id=player hidden><section><button id=back>← Arcade</button><strong id=nameplate></strong><button id=restart>↻ Restart</button></section><div id=help></div></div>
 <script src="art.js"></script>
@@ -65,12 +65,10 @@ const games=[
  ['flight','Air Mail','Flight','4.8 KiB','Fly through five rings in order. Steer with ← → or hold either side.'],
  ['circuit','Palm Circuit','CastlePalm','7.1 KiB','Drive with ↑, brake with ↓, steer with ← → or use the buttons. Follow the gold marker.']
 ]
-// A typical 12-megapixel phone photo is about 3 MB. Round down to the nearest five.
-const photo=3e6,fits=size=>Math.floor(photo/(parseFloat(size)*1024)/5)*5
 const player=document.querySelector('#player')
 function gallery(type){
  document.querySelector('#grid').innerHTML=games.filter(([id])=>!type||(id==='circuit')===(type===2)).map(([id,title,genre,size])=>
- '<a class=card href="#'+id+'"><div class=shot><img alt="" src="'+id+'/cover.'+(id==='dungeon-64k'?'jpg':'webp')+'"><span class=size>'+size+(id==='circuit'?' cartridge':' game')+'</span></div><div class=row><div><h3>'+title+'</h3><small>'+genre+'<span class=fits>'+fits(size)+' fit in a photo</span></small></div><b>▶</b></div></a>').join('')
+ '<a class=card href="#'+id+'"><div class=shot><img alt="" src="'+id+'/cover.'+(id==='dungeon-64k'?'jpg':'webp')+'"><span class=size>'+size+(id==='circuit'?' cartridge':' game')+'</span></div><div class=row><div><h3>'+title+'</h3><small>'+genre+'</small></div><b>▶</b></div></a>').join('')
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===type))
  document.querySelector('h2').textContent=['All games','Browser games','CastlePalm games'][type]
 }
