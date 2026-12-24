@@ -1,5 +1,7 @@
 # Octonion Arcade
 
+![The Octonion Arcade front page, with Night Shift featured above a gallery of five games](docs/screenshots/arcade.webp)
+
 Five small games in one static site. Start a local server from this directory with `python -m http.server 8195 --bind 127.0.0.1 --directory public`, then open [the arcade](http://127.0.0.1:8195/).
 
 | Game | Direct route | Controls |
@@ -9,6 +11,31 @@ Five small games in one static site. Start a local server from this directory wi
 | Dungeon Descent 64K | /#dungeon-64k | Click to start, WASD to move, mouse to aim and fire. |
 | Air Mail | /#flight | Arrows or hold either side to fly through the rings. |
 | Palm Circuit | /#circuit | Arrows or touch controls. Follow the gold marker. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/night-shift-sunset.webp" alt="Night Shift: a red coupe passes an Air Mail van at sunset"></td>
+    <td width="33%"><img src="docs/screenshots/night-shift-midnight.webp" alt="Night Shift: rain, a full moon and a helicopter searchlight ten seconds from the finish"></td>
+    <td width="33%"><img src="docs/screenshots/air-mail.webp" alt="Air Mail: a red plane heads for the second ring beside a snowy peak"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Night Shift</b> at sunset</td>
+    <td align="center"><b>Night Shift</b> after dark</td>
+    <td align="center"><b>Air Mail</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dungeon-descent.webp" alt="Dungeon Descent: a fireball flies at one of two ghouls in a brick hall"></td>
+    <td><img src="docs/screenshots/dungeon-descent-64k.webp" alt="Dungeon Descent 64K: a horned ghoul advances past banners and stained glass in Sunfall Abbey"></td>
+    <td><img src="docs/screenshots/palm-circuit.webp" alt="Palm Circuit: crossing the chequered start line, with the track map and first gold marker above"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Dungeon Descent</b></td>
+    <td align="center"><b>Dungeon Descent 64K</b></td>
+    <td align="center"><b>Palm Circuit</b></td>
+  </tr>
+</table>
 
 ## Deployment
 
