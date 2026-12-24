@@ -12,6 +12,23 @@ Five small games in one static site. Start a local server from this directory wi
 | Air Mail | /#flight | Arrows or hold either side to fly through the rings. |
 | Palm Circuit | /#circuit | Arrows or touch controls. Follow the gold marker. |
 
+## Game sizes
+
+A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies of each game would fit in the same space.
+
+| Game | Size | Copies per phone photo |
+| --- | ---: | ---: |
+| Air Mail | 4.8 KiB | about 610 |
+| Palm Circuit | 7.1 KiB* | about 410 |
+| Night Shift | 10.6 KiB | about 275 |
+| Dungeon Descent | 12.9 KiB | about 225 |
+| Dungeon Descent 64K | 27.8 KiB | about 105 |
+
+The four browser games add up to about 56 KiB, so one photo has room for more than 50 copies of all four.
+
+Browser game sizes are for the zipped game.<br>
+\* The cartridge alone. Palm Circuit also needs the shared CastlePalm runtime, which brings it to about 556 KiB zipped, or five copies per photo.
+
 ## Screenshots
 
 <table>
@@ -47,7 +64,8 @@ The source projects are [Dungeon Descent](https://github.com/EdwardAThomson/dung
 
 1. Review the desired upstream revision and update its full commit ID in `refresh.py`.
 2. Run `python refresh.py` with Git, Node.js and npm installed. This executes the pinned upstream build scripts in temporary directories, checks the ZIPs and refreshes both games and size labels.
-3. Review the diff and test the games before committing the release. The 64K cover comes from the upstream Sunfall Abbey screenshot.
+3. Update the Game sizes table in this README if a size label changed.
+4. Review the diff and test the games before committing the release. The 64K cover comes from the upstream Sunfall Abbey screenshot.
 
 ## Testing and credits
 
