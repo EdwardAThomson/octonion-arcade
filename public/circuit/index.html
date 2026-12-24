@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Palm Circuit</title>
+<style>
+body{margin:0;background:#100e20;display:grid;place-content:center;height:100dvh;color:white;font:bold 16px monospace;text-align:center}
+canvas{width:min(100vw,125dvh,1024px);image-rendering:pixelated}nav{display:flex;gap:6px;margin-top:8px}
+button{flex:1;background:#36334c;color:white;border:0;padding:12px 0;font:inherit;border-radius:8px;touch-action:none;user-select:none}
+button:active{background:#ae3972}button:last-child{background:#126751}
+</style>
+<canvas width=320 height=224></canvas><nav><button data-bit=4>◀</button><button data-bit=8>▶</button><button data-bit=32>Brake</button><button data-bit=16>Drive</button></nav>
+<script src="castlepalm.js"></script><script>
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),image=g.createImageData(320,224),pixels=new Uint32Array(image.data.buffer)
+const path=[[16,50],[50,50],[50,14],[36,14],[36,30],[24,30],[24,14],[12,14],[12,50],[16,50]]
+let sys,cart,next,frames,started,last=0,acc=0,held=new Map()
+function reset(){sys=new CastlePalm.System(cart);next=1;frames=0;started=false;held.clear()}
+function input(id,bit){if(next===path.length)reset();held.set(id,bit)}
+onkeydown=e=>{let bit={ArrowLeft:4,ArrowRight:8,ArrowUp:16,ArrowDown:32}[e.key];if(bit&&!e.repeat)input(e.key,bit)}
+onkeyup=e=>held.delete(e.key);onblur=()=>held.clear()
+for(let b of document.querySelectorAll('button')){
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);input(e.pointerId,+b.dataset.bit)}
+ b.onlostpointercapture=e=>held.delete(e.pointerId)
+}
+function tick(){
+ if(next===path.length)return
+ let bits=0;for(let bit of held.values())bits|=bit
+ sys.setInput(bits);pixels.set(sys.runFrame())
+ if(bits&16)started=true
+ if(!started)return
+ frames++
+ let [u,v]=path[next]
+ if(Math.hypot(sys.cpu.read16(258)/8-u,sys.cpu.read16(262)/8-v)<3)next++
+}
+function render(now){
+ acc+=Math.min(100,now-last);last=now
+ while(acc>=1000/60){tick();acc-=1000/60}
+ g.putImageData(image,0,0)
+ g.fillStyle='#171830';g.fillRect(0,0,320,72)
+ g.strokeStyle='#55cfd1';g.lineWidth=4;g.beginPath()
+ for(let [u,v] of path)g.lineTo(10+u*1.4,75-v*1.3)
+ g.stroke()
+ function dot(x,y,c){g.fillStyle=c;g.fillRect(7+x*1.4,72-y*1.3,6,6)}
+ if(path[next])dot(...path[next],'#ffb11b')
+ dot(sys.cpu.read16(258)/8,sys.cpu.read16(262)/8,'white')
+ g.fillStyle='#ffcd57';g.font='bold 12px monospace'
+ g.fillText(next===10?'FINISH   /   DRIVE TO RETRY':started?'GATE '+next+' / 9    '+(frames/60).toFixed(2)+' s':'PALM CIRCUIT   /   TIME TRIAL',94,31)
+ g.fillStyle='white';g.font='10px monospace'
+ g.fillText(next===10?'TIME   '+(frames/60).toFixed(2)+' s':'Hit each gold point in order',94,50)
+ requestAnimationFrame(render)
+}
+fetch('mode7.cpc').then(r=>r.arrayBuffer()).then(b=>{cart=new Uint8Array(b);reset();requestAnimationFrame(render)}).catch(()=>document.body.textContent='Unable to load cartridge. Serve the arcade over HTTP.')
+</script>
