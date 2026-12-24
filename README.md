@@ -12,6 +12,8 @@ Five small games in one static site. Start a local server from this directory wi
 | Air Mail | /#flight | Arrows or hold either side to fly through the rings. |
 | Palm Circuit | /#circuit | Arrows or touch controls. Follow the gold marker. |
 
+The gallery follows the system's light or dark setting, and the button in the header overrides it. The games always stay dark.
+
 ## Game sizes
 
 A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies of each game would fit in the same space.
