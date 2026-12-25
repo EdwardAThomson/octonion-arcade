@@ -2,7 +2,9 @@
 
 ![The Octonion Arcade front page, with Night Shift featured above a gallery of five games](docs/screenshots/arcade.webp)
 
-Five small games in one static site. Start a local server from this directory with `python -m http.server 8195 --bind 127.0.0.1 --directory public`, then open [the arcade](http://127.0.0.1:8195/).
+**[Play it at arcade.octonion.io](https://arcade.octonion.io/)**
+
+Five small games in one static site. To run it yourself, start a local server from this directory with `python -m http.server 8195 --bind 127.0.0.1 --directory public`, then open [the arcade](http://127.0.0.1:8195/).
 
 | Game | Direct route | Controls |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies 
 
 The four browser games add up to about 56 KiB, so one photo has room for more than 50 copies of all four.
 
-Browser game sizes are for the zipped game.<br>
+Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
 \* The cartridge alone. Palm Circuit also needs the shared CastlePalm runtime, which brings it to about 556 KiB zipped, or five copies per photo.
 
 ## Screenshots
