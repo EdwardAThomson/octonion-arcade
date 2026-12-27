@@ -1,16 +1,17 @@
 # Octonion Arcade
 
-![The Octonion Arcade front page, with Night Shift featured above a gallery of five games](docs/screenshots/arcade.webp)
+![The Octonion Arcade front page, with Night Shift featured above a gallery of six games](docs/screenshots/arcade.webp)
 
 **[Play it at arcade.octonion.io](https://arcade.octonion.io/)**
 
-Five small games in one static site. To run it yourself, start a local server from this directory with `python -m http.server 8195 --bind 127.0.0.1 --directory public`, then open [the arcade](http://127.0.0.1:8195/).
+Six small games in one static site. To run it yourself, start a local server from this directory with `python -m http.server 8195 --bind 127.0.0.1 --directory public`, then open [the arcade](http://127.0.0.1:8195/).
 
 | Game | Direct route | Controls |
 | --- | --- | --- |
 | Night Shift | /#race | Arrows or A/D, or hold either side. P pauses and M toggles sound. |
 | Dungeon Descent | /#dungeon | Click to start, WASD to move, mouse to aim, Shift for fine aim. |
 | Dungeon Descent 64K | /#dungeon-64k | Click to start, WASD to move, mouse to aim and fire. |
+| [Iron Frontier 64](https://arcade.octonion.io/#iron-frontier-64) | /#iron-frontier-64 | Drag to select, right-click to move or attack. Space pauses. |
 | Air Mail | /#flight | Arrows or hold either side to fly through the rings. |
 | Palm Circuit | /#circuit | Arrows or touch controls. Follow the gold marker. |
 
@@ -27,8 +28,9 @@ A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies 
 | Night Shift | 10.6 KiB | about 275 |
 | Dungeon Descent | 12.9 KiB | about 225 |
 | Dungeon Descent 64K | 27.8 KiB | about 105 |
+| Iron Frontier 64 | 62.2 KiB | about 47 |
 
-The four browser games add up to about 56 KiB, so one photo has room for more than 50 copies of all four.
+The five browser games add up to about 118 KiB, so one photo has room for about 24 copies of all five.
 
 Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
 \* The cartridge alone. Palm Circuit also needs the shared CastlePalm runtime, which brings it to about 556 KiB zipped, or five copies per photo.
@@ -58,9 +60,15 @@ Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
   </tr>
 </table>
 
+[![Iron Frontier 64 defending the Frostline base in Last Stand](docs/screenshots/iron-frontier-64.webp)](https://arcade.octonion.io/#iron-frontier-64)
+
+**[Play Iron Frontier 64](https://arcade.octonion.io/#iron-frontier-64)** · [Source and field guide](https://github.com/EdwardAThomson/iron-frontier-64)
+
+The arcade uses the standalone [v1.0 game](https://github.com/EdwardAThomson/iron-frontier-64/tree/dbfa220f822f592900731a38a71b0782ed355089). To update it, copy the new release’s `index.html` to `public/iron-frontier-64/` and check its ZIP size against the gallery label.
+
 ## Deployment
 
-Serve the contents of `public/` at the site root. The included Wrangler configuration serves all five games as static assets on one Cloudflare Worker. No build command is required. Run `python pack.py` to verify Night Shift's 13 KiB limit and produce the standalone game and site ZIPs.
+Serve the contents of `public/` at the site root. The included Wrangler configuration serves all six games as static assets on one Cloudflare Worker. No build command is required. Run `python pack.py` to verify Night Shift's 13 KiB limit and produce the standalone game and site ZIPs.
 
 ## Updating Dungeon Descent
 
