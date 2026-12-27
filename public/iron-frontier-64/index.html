@@ -1440,6 +1440,7 @@ function tick(dt){
 }
 let field=$('field'),map=$('map'),scale,w,h
 function resize(){
+ stopScroll()
  w=document.querySelector('aside').offsetLeft-3;h=innerHeight-field.offsetTop;field.width=w;field.height=h
  scale=max(w/W,h/H,min(w/465,h/300)*zoom);vw=w/scale;vh=h/scale;center(cam)
 }
@@ -2180,7 +2181,7 @@ function missionPanel(){
  let b=document.createElement('button');b.innerText=label;b.onclick=fn;if(primary)b.className='on';$('modal').append(b)
  }
  if(ended)$('modal').insertAdjacentHTML('beforeend',battleReport())
- if(!ended)button('Resume',resume,true)
+ if(!ended){button('Resume',resume,true);let b=document.createElement('button');edgeControl(b);$('modal').append(b)}
  if(win&&m.id<10)button('Next briefing · '+missions[m.id][0],()=>operationMenu(m.id,faction,difficulty),true)
  if(win&&m.id===10)button('Campaign record · '+book.filter(r=>r?.star).length+' / 10 medals',()=>operationMenu(9),true)
  button(ended?'Replay mission':'Restart mission',ev=>{
@@ -2402,12 +2403,11 @@ function openMenu(manual=false){$('modal').className='';campaignOpen=deploying=f
  let m=$('modal');paused=true;syncMix();keys={};drag=false;pan=null;scrollXdir=scrollYdir=0;$('tip').hidden=true
  if(ended)logResult();if(op&&!manual){missionPanel();if(!m.open)m.showModal();return}
  m.innerHTML='<h2>'+(ended|| (manual?'Field manual':'Iron Frontier · 1.0'))+'</h2>'+(manual?
- '<p><b>Last Stand</b> · Defend your HQ. Clear a wave for 120 crystals. Every fifth wave grants 500 instead and up to three reinforcements if space permits. Score 1,000 per wave and 25 per kill, doubled on Normal or tripled on Hard. Relay control requires a continuous majority for 180s or an HQ kill. Copy a match code from setup or pause. Paste it into the Match code field and press Enter to recreate all settings.</p><p><b>Field keys</b> · U quick save · L twice to load quick save · X latest alert · I cycle idle fighters · Double-tap a group number to centre it. Missions checkpoint every minute. Hover crystals for income and spending over the last minute. Weather lasts 30s after a 10s warning.</p><p><b>Divided Frontiers</b> · Capture a white relay with ground troops for six uncontested seconds. Hold it for income, sight and forward construction. Crystals regenerate 62s after depletion. On river maps, orbital strikes and carpet bombs destroy the outer bridges for 55s. Engineers within 125 accelerate repairs sixfold.</p><p>Press K for music, effects and reduced motion. Press Z to unlock your faction project. J activates the power. Train the unique unit through the Units panel after building a factory. Coalition armour and heavy guns favour a siege. Directorate speed and disruption favour raids.</p><p><b>Arms Race</b> · Choose Build → Advanced and place a research lab. Z opens the paused research tree. Work resumes after returning to battle. Power and a functioning lab are required. Completed research survives lab loss.</p><p>Build an uplink and research a matching project. Z lets you target anywhere, including via the map. Weapons share a cooldown. A new uplink takes 25s to charge. Click an incoming warning to jump to the target. Move troops outside the marked area before impact.</p><p>Gunships fly over terrain. Use flak towers, rockets and riflemen to counter them. Radar detects cloaked tanks within 130, or across its full sight with Pulse radar.</p><p>Destroy the rival HQ in the northeast. Defend your base in the southwest. The clock starts with your first field order or purchase.</p><p>Drag to select troops. Right-click to move, attack an enemy or send a harvester to crystals. Press A then click to fight along the way. Shift queues up to 24 extra orders. Double-click selects matching units in view. Shift-click adds or removes troops. S stops orders.</p><p><b>C</b> cycles formation for the next order. <b>B</b> matches the slowest unit’s pace for the next moves. <b>M</b> moves without firing. <b>P</b> patrols between here and your click. <b>G</b> guards a friendly target. <b>D</b> holds position. S clears standing orders. A queued order follows the next patrol leg, guard rendezvous or crystal delivery.</p><p><b>V</b> cycles stances. Defensive fires in range. Aggressive pursues nearby targets when idle. Passive only fires on explicit attack orders. At 2 and 5 kills units gain 15% base health and damage per promotion.</p><p> Ctrl + number saves a group. Number recalls it. F selects all combat units.</p><p>Harvesters work automatically. Build a factory for armour. Place structures near your base. Low power slows training and turret fire. Select a damaged building to repair it for one crystal per 6 HP. Select a producer and right-click to set a rally point. Click a queued unit to cancel, or right-click it to move it to the front. Sell buildings for up to half cost based on health.</p><p>Enemy scouts report what they see. Intercept them before they find your economy. Check the enemy operations log after the battle.</p><p>Pan with arrows, the map or a middle drag. Scroll to zoom. H returns home. Tab switches panels. Space opens the pause menu for local saves and optional edge scrolling. Click the speed display or use − and + to change speed.</p>':
+ '<p><b>Last Stand</b> · Defend your HQ. Clear a wave for 120 crystals. Every fifth wave grants 500 instead and up to three reinforcements if space permits. Score 1,000 per wave and 25 per kill, doubled on Normal or tripled on Hard. Relay control requires a continuous majority for 180s or an HQ kill. Copy a match code from setup or pause. Paste it into the Match code field and press Enter to recreate all settings.</p><p><b>Field keys</b> · U quick save · L twice to load quick save · X latest alert · I cycle idle fighters · Double-tap a group number to centre it. Missions checkpoint every minute. Hover crystals for income and spending over the last minute. Weather lasts 30s after a 10s warning.</p><p><b>Divided Frontiers</b> · Capture a white relay with ground troops for six uncontested seconds. Hold it for income, sight and forward construction. Crystals regenerate 62s after depletion. On river maps, orbital strikes and carpet bombs destroy the outer bridges for 55s. Engineers within 125 accelerate repairs sixfold.</p><p>Press K for music, effects and reduced motion. Press Z to unlock your faction project. J activates the power. Train the unique unit through the Units panel after building a factory. Coalition armour and heavy guns favour a siege. Directorate speed and disruption favour raids.</p><p><b>Arms Race</b> · Choose Build → Advanced and place a research lab. Z opens the paused research tree. Work resumes after returning to battle. Power and a functioning lab are required. Completed research survives lab loss.</p><p>Build an uplink and research a matching project. Z lets you target anywhere, including via the map. Weapons share a cooldown. A new uplink takes 25s to charge. Click an incoming warning to jump to the target. Move troops outside the marked area before impact.</p><p>Gunships fly over terrain. Use flak towers, rockets and riflemen to counter them. Radar detects cloaked tanks within 130, or across its full sight with Pulse radar.</p><p>Destroy the rival HQ in the northeast. Defend your base in the southwest. The clock starts with your first field order or purchase.</p><p>Drag to select troops. Right-click to move, attack an enemy or send a harvester to crystals. Press A then click to fight along the way. Shift queues up to 24 extra orders. Double-click selects matching units in view. Shift-click adds or removes troops. S stops orders.</p><p><b>C</b> cycles formation for the next order. <b>B</b> matches the slowest unit’s pace for the next moves. <b>M</b> moves without firing. <b>P</b> patrols between here and your click. <b>G</b> guards a friendly target. <b>D</b> holds position. S clears standing orders. A queued order follows the next patrol leg, guard rendezvous or crystal delivery.</p><p><b>V</b> cycles stances. Defensive fires in range. Aggressive pursues nearby targets when idle. Passive only fires on explicit attack orders. At 2 and 5 kills units gain 15% base health and damage per promotion.</p><p> Ctrl + number saves a group. Number recalls it. F selects all combat units.</p><p>Harvesters work automatically. Build a factory for armour. Place structures near your base. Low power slows training and turret fire. Select a damaged building to repair it for one crystal per 6 HP. Select a producer and right-click to set a rally point. Click a queued unit to cancel, or right-click it to move it to the front. Sell buildings for up to half cost based on health.</p><p>Enemy scouts report what they see. Intercept them before they find your economy. Check the enemy operations log after the battle.</p><p>Move the pointer to a battlefield edge to pan. Arrow keys, the map and middle drag also work. Scroll the wheel to zoom. H returns home. Tab switches panels. Space opens the pause menu for local saves and the Edge scroll toggle. Click the speed display or use − and + to change speed.</p>':
  '<p>'+(ended?(war.rule===2?'Last Stand · '+war.cleared+' waves cleared':war.dom?'Relay control decided the battle':ended==='Victory'?'Enemy headquarters destroyed.':'Your headquarters fell.')+' &nbsp; '+$('clock').textContent:orders64())+(war.code?'<br><small>Match code · '+war.code+'</small>':'')+'</p>'+(ended?battleReport()+debrief():'')+'<button id=warMenu>Campaign</button><button id=configure>New skirmish</button><div class=row style="gap:8px"><button id=saveMenu>Save / Load</button><button id=edge>Edge scroll</button></div><button id=guide>Field manual</button>')+(ended&&!manual?'':'<button class=on id=resume>'+(ended?'Back':'Resume')+'</button>')
  if(!manual){
  $('saveMenu').onclick=saves
- let updateEdge=()=>$('edge').textContent='Edge scroll · '+(edge?'On':'Off')
- $('edge').onclick=()=>{edge=!edge;updateEdge()};updateEdge()
+ edgeControl($('edge'))
  $('warMenu').onclick=()=>operationMenu();homeLink()
  $('configure').onclick=()=>setup();$('guide').onclick=()=>openMenu(true)}
  if($('resume'))$('resume').onclick=resume
@@ -2422,7 +2422,13 @@ $('sound').onclick=mixer
 $('mixer').onclose=()=>{if(atTitle){lastSky=0;return}if($('mixer').dataset.play){delete $('mixer').dataset.play;paused=false}hud()}
 function point(e){return {x:clamp(cam.x+(e.clientX-w/2)/scale,1,W-1),y:clamp(cam.y+(e.clientY-field.offsetTop-h/2)/scale,1,H-1)}}
 function hit(p,list){return closest(p,list.filter(e=>dist(e,p)<e.r+5))}
-let matchPace=false,shape=0,mode='',rate=1,edge=false,scrollXdir=0,scrollYdir=0,sellCheck=null
+let matchPace=false,shape=0,mode='',rate=1,edge=true,scrollXdir=0,scrollYdir=0,sellCheck=null
+try{edge=localStorage.getItem('frontier-edge')!=='off'}catch{}
+function edgeControl(b){
+ function label(){b.textContent='Edge scroll · '+(edge?'On':'Off');b.setAttribute('aria-pressed',edge)}
+ b.onclick=()=>{edge=!edge;label();try{localStorage.setItem('frontier-edge',edge?'on':'off')}catch{}}
+ label()
+}
 const forms=['Box','Line','Wedge','Column'],stances=['Defensive','Aggressive','Passive'],ranks=['Regular','Veteran','Elite']
 function speedSet(v){
  rate=v;$('speed').textContent=v+'×'
@@ -2621,7 +2627,7 @@ function restore(v){
  if(v.war)war=v.war;else{war.balance=v.cash[0];war.earned=v.report?.rows[0].ore||0;war.check=v.time+60}if(v.version>=5)({posts,spans,vents}=v)
  op=v.op||null;if(v.report)report=v.report;else report.partial=true
  if(v.version>=4)({labs,salvos,blasts}=v)
- ;({seed,all,sel,cash,shots,time,groups,cam,zoom,started,nextWave,aiTime,warning,brain,mines,wrecks,shape,edge,matchPace}=v)
+ ;({seed,all,sel,cash,shots,time,groups,cam,zoom,started,nextWave,aiTime,warning,brain,mines,wrecks,shape,matchPace}=v)
  if(war.rule===2)for(let e of own(1))if(!e.waveDmg){
  e.waveHP=round((e.max-round(data[e.t][2]*.15)*(e.rank||0))*(1-1/(1+(war.n-1)*.055)))
  e.waveDmg=1+(war.n-1)*.035
@@ -2671,6 +2677,7 @@ async function saves(initial=false){if(initial===true)$('modal').dataset.home='1
 let pan
 field.oncontextmenu=map.oncontextmenu=e=>e.preventDefault()
 field.onpointerdown=e=>{
+ stopScroll()
  let p=pointer=point(e);field.setPointerCapture(e.pointerId)
  if(e.button===1){pan={...cam,u:e.clientX,v:e.clientY};return}
  started=true
@@ -2695,12 +2702,16 @@ field.ondblclick=e=>{
  if(e.button===0&&u?.speed&&!u.truck){sel=own(0,u.t).filter(b=>!b.truck&&abs(b.x-cam.x)<=vw/2&&abs(b.y-cam.y)<=vh/2);hud()}
 }
 $('speed').onclick=()=>speedSet(rate===2?.5:rate*2)
+function stopScroll(){scrollXdir=scrollYdir=0}
 onmousemove=e=>{
- scrollXdir=e.clientX<7?-1:e.clientX>innerWidth-8?1:0
- scrollYdir=e.clientY<7?-1:e.clientY>innerHeight-8?1:0
+ if(!edge||paused||atTitle||e.target!==field||e.buttons||drag||pan)return stopScroll()
+ let x=e.clientX,y=e.clientY-field.offsetTop
+ if(x<0||y<0||x>=w||y>=h)return stopScroll()
+ let axis=(p,n)=>clamp((p-n+24)/18,0,1)-clamp((24-p)/18,0,1)
+ scrollXdir=axis(x,w);scrollYdir=axis(y,h)
 }
-document.onmouseleave=()=>scrollXdir=scrollYdir=0
-field.onpointerleave=()=>{if(!drag&&!pan)pointer=null}
+document.onmouseleave=stopScroll
+field.onpointerleave=()=>{stopScroll();if(!drag&&!pan)pointer=null}
 field.onwheel=e=>{let before=point(e);zoom=clamp(zoom*(e.deltaY>0?.88:1.14),.52,2);resize();let after=point(e);center({x:cam.x+before.x-after.x,y:cam.y+before.y-after.y})}
 map.onpointerdown=map.onpointermove=e=>{if(!e.buttons)return;let p={x:e.offsetX/map.clientWidth*W,y:e.offsetY/map.clientHeight*H};if(e.buttons===1&&!mode)center(p);else if(e.type==='pointerdown'){started=true;command(p,e.shiftKey);hud()}}
 onkeydown=e=>{
