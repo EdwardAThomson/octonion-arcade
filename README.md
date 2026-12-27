@@ -1,6 +1,6 @@
 # Octonion Arcade
 
-![The Octonion Arcade front page, with Night Shift featured above a gallery of six games](docs/screenshots/arcade.webp)
+![The Octonion Arcade front page, with Iron Frontier 64 featured above a gallery of six games](docs/screenshots/arcade.webp)
 
 **[Play it at arcade.octonion.io](https://arcade.octonion.io/)**
 
