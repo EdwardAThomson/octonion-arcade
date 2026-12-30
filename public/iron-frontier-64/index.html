@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Iron Frontier 64 · v1.0</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Iron Frontier 64 · v1.0.1</title>
 <style>
 *{box-sizing:border-box;user-select:none}body{margin:0;background:#121619;color:#e6e7df;font: bold 14px Arial,sans-serif;--a:#ffab42;--c:#5ce2e6;--w:clamp(256px,22vw,344px);--h:64px;overflow:hidden}
 header,aside,section,dialog{background:#191e22;border:1px solid #40464a;box-shadow:0 3px 0 #090d10,0 6px 14px #080b1044}
@@ -156,7 +156,7 @@ dialog.war{width:min(870px,96vw);padding:21px 25px;background:linear-gradient(12
 <button id=service>Service record <span>›</span></button><button id=guideStart>Field manual <span>›</span></button>
 <small id=record></small></div>
 <button id=mixStart>Sound &amp; motion</button>
-<small id=release>V1.0 &nbsp; / &nbsp; LAST STAND</small>
+<small id=release>V1.0.1 &nbsp; / &nbsp; LAST STAND</small>
 </div><dialog id=mixer></dialog>
 <script>
 'use strict'
@@ -309,7 +309,7 @@ const house=f=>f^faction,paintOf=f=>colors[house(f)],special=f=>25+house(f),doct
 function price(t,f){
  let base=data[t][1]
  if(zone<0||!data[t][4]||t===7||t>=25)return base
- return house(f)?round(base*.9):vehicle(t)?round(base*1.1):base
+ return house(f)?round(base*.9):base
 }
 function factionArt(t,f,a){
  if(t>=25){
@@ -716,7 +716,7 @@ function strikeArt(){
  for(let m of salvos)strikeRing(m)
  if(mode==='Strike'&&pointer)strikeRing({...pointer,i:weapon,r:weapons[weapon][3]})
  for(let m of blasts){
- let {x,y,i,r}=m,a=(m.end-time)/1.15
+ let {x,y,i,r}=m,a=clamp((m.end-time)/1.15,0,1)
  g.globalAlpha=a
  if(i===0){box(x-11,y-H,22,H,'#56eaff');box(x-4,y-H,8,H,white)}
  if(i===2)for(let j=-2;j<=2;j++)oval(x+j*45,y,42*(1-a),35*(1-a),orange)
@@ -1923,7 +1923,7 @@ function operationMenu(i=nextMission(),side=faction,d=difficulty,initial=false){
  let m=$('modal'),[name,z,s,budget,intro,goal,tip,bonus]=missions[i]
  campaignOpen=true;deploying=false;paused=true;keys={};drag=pan=false;m.className='war'
  let complete=book.filter(Boolean).length
- m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0 &nbsp; CAMPAIGN</label></div><div class="row warTop"><h2>'+(complete===10?'Campaign complete':'Campaign')+'</h2><small>'+complete+' / 10 CLEARED &nbsp; · &nbsp; ★ '+book.filter(r=>r?.star).length+' / 10</small></div><div id=warGrid><div id=chapters></div><div id=dossier><div id=opMap><canvas width=480 height=336 id=preview></canvas><div><small>OPERATION '+num(i+1)+' &nbsp; / &nbsp; '+fronts[z][0].toUpperCase()+'</small><h2>'+name+'</h2></div></div><p>'+intro+'</p><label>Primary objective</label><p>'+goal+'</p><div id=medal>★ &nbsp;'+bonus+'</div><p id=fieldTip>'+tip+'</p></div></div><div id=launchRow><select id=side aria-label="Campaign faction"><option value=0>Iron Coalition</option><option value=1>Crimson Directorate</option></select><select id=diff aria-label="Campaign difficulty"><option>Easy</option><option>Normal</option><option>Hard</option></select><button id=launchOp></button></div><div class="row warBottom"><button id=returnOp>'+(initial?'Skirmish':'Back')+'</button><button id=loadOp>Load game</button><small id=archive></small></div>'
+ m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0.1 &nbsp; CAMPAIGN</label></div><div class="row warTop"><h2>'+(complete===10?'Campaign complete':'Campaign')+'</h2><small>'+complete+' / 10 CLEARED &nbsp; · &nbsp; ★ '+book.filter(r=>r?.star).length+' / 10</small></div><div id=warGrid><div id=chapters></div><div id=dossier><div id=opMap><canvas width=480 height=336 id=preview></canvas><div><small>OPERATION '+num(i+1)+' &nbsp; / &nbsp; '+fronts[z][0].toUpperCase()+'</small><h2>'+name+'</h2></div></div><p>'+intro+'</p><label>Primary objective</label><p>'+goal+'</p><div id=medal>★ &nbsp;'+bonus+'</div><p id=fieldTip>'+tip+'</p></div></div><div id=launchRow><select id=side aria-label="Campaign faction"><option value=0>Iron Coalition</option><option value=1>Crimson Directorate</option></select><select id=diff aria-label="Campaign difficulty"><option>Easy</option><option>Normal</option><option>Hard</option></select><button id=launchOp></button></div><div class="row warBottom"><button id=returnOp>'+(initial?'Skirmish':'Back')+'</button><button id=loadOp>Load game</button><small id=archive></small></div>'
  $('side').value=side;$('diff').selectedIndex=d
  $('archive').textContent=archiveOK?'Progress saved in this browser':'Progress available this session only'
  if(book[i])$('medal').textContent+=(book[i].star?' · Earned':'')+' · Best '+duration(book[i].best)
@@ -2222,7 +2222,7 @@ function preview(z,s,c,id=0){
 }
 function setup(first=false,survival=false){
  let m=$('modal');deploying=true;paused=true;keys={};pan=drag=null;m.className='brief'
- m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0 &nbsp; SKIRMISH</label></div><div class=briefGrid><div><label>Choose your faction</label><input type=hidden id=side><div id=sides></div><div class=row style="margin-top:19px"><label>Difficulty</label><label>Map seed</label></div><div class=row style="margin:9px 0"><select id=diff><option>Easy</option><option>Normal</option><option>Hard</option></select><input type=number id=seed></div><div class=row><label for=code64>Match code</label><input id=code64 maxlength=21 title="Copy or paste a match code, then press Enter"></div><div id=ruleText></div></div><div><label>Battlefield</label><div id=maps></div><canvas id=preview width=480 height=336></canvas><div id=briefing></div></div></div><div id=options><select id=rules><option>HQ assault</option><option>Relay control</option><option>Last Stand</option></select><select id=funds><option>Standard funds</option><option>450 crystals</option><option>1600 crystals</option></select><select id=forces><option>Standard army</option><option>Light army</option><option>Reinforced</option></select><select id=climate><option>Clear skies</option><option>Dynamic weather</option></select><select id=arsenal><option>Superweapons</option><option>No superweapons</option></select><button id=dice>Random map + faction</button></div><div class=row style="gap:12px"><button id=campaign>Campaign</button><button id=backMenu>'+(first?'Main menu':'Back')+'</button><button id=newgame>Deploy forces &nbsp; →</button></div>'
+ m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0.1 &nbsp; SKIRMISH</label></div><div class=briefGrid><div><label>Choose your faction</label><input type=hidden id=side><div id=sides></div><div class=row style="margin-top:19px"><label>Difficulty</label><label>Map seed</label></div><div class=row style="margin:9px 0"><select id=diff><option>Easy</option><option>Normal</option><option>Hard</option></select><input type=number id=seed></div><div class=row><label for=code64>Match code</label><input id=code64 maxlength=21 title="Copy or paste a match code, then press Enter"></div><div id=ruleText></div></div><div><label>Battlefield</label><div id=maps></div><canvas id=preview width=480 height=336></canvas><div id=briefing></div></div></div><div id=options><select id=rules><option>HQ assault</option><option>Relay control</option><option>Last Stand</option></select><select id=funds><option>Standard funds</option><option>450 crystals</option><option>1600 crystals</option></select><select id=forces><option>Standard army</option><option>Light army</option><option>Reinforced</option></select><select id=climate><option>Clear skies</option><option>Dynamic weather</option></select><select id=arsenal><option>Superweapons</option><option>No superweapons</option></select><button id=dice>Random map + faction</button></div><div class=row style="gap:12px"><button id=campaign>Campaign</button><button id=backMenu>'+(first?'Main menu':'Back')+'</button><button id=newgame>Deploy forces &nbsp; →</button></div>'
  let z=max(0,zone);if(survival)$('rules').selectedIndex=2
  $('side').value=faction;$('diff').selectedIndex=difficulty;$('seed').value=worldSeed
  let ids=['diff','rules','funds','forces','climate','arsenal'],code=$('code64')
@@ -2248,7 +2248,7 @@ function setup(first=false,survival=false){
  }
  houses.forEach((name,i)=>{
  let b=document.createElement('button');b.style.setProperty('--flag',colors[i])
- b.innerHTML='<strong>'+(i?'◈':'⬢')+' &nbsp;'+name+'</strong><span>'+(i?'Fast raiders · 18% faster combat units, 10% cheaper standard troops and vehicles.':'Armoured assault · 18% tougher vehicles and defences. Standard vehicles cost 10% more.')+'</span><small>'+(i?'VOLT SKIMMER &nbsp; / &nbsp; OVERDRIVE':'MAMMOTH &nbsp; / &nbsp; BULWARK')+'</small>'
+ b.innerHTML='<strong>'+(i?'◈':'⬢')+' &nbsp;'+name+'</strong><span>'+(i?'Fast raiders · Combat units move 18% faster. Standard combat units cost 10% less.':'Armoured assault · 18% more health for vehicles and armed defences. Standard unit prices.')+'</span><small>'+(i?'VOLT SKIMMER &nbsp; / &nbsp; OVERDRIVE':'MAMMOTH &nbsp; / &nbsp; BULWARK')+'</small>'
  b.onclick=()=>{$('side').value=i;redraw()};$('sides').append(b)
  })
  fronts.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{z=i;redraw()};$('maps').append(b)})
@@ -2402,7 +2402,7 @@ function hud(){
 function openMenu(manual=false){$('modal').className='';campaignOpen=deploying=false;
  let m=$('modal');paused=true;syncMix();keys={};drag=false;pan=null;scrollXdir=scrollYdir=0;$('tip').hidden=true
  if(ended)logResult();if(op&&!manual){missionPanel();if(!m.open)m.showModal();return}
- m.innerHTML='<h2>'+(ended|| (manual?'Field manual':'Iron Frontier · 1.0'))+'</h2>'+(manual?
+ m.innerHTML='<h2>'+(ended|| (manual?'Field manual':'Iron Frontier · 1.0.1'))+'</h2>'+(manual?
  '<p><b>Last Stand</b> · Defend your HQ. Clear a wave for 120 crystals. Every fifth wave grants 500 instead and up to three reinforcements if space permits. Score 1,000 per wave and 25 per kill, doubled on Normal or tripled on Hard. Relay control requires a continuous majority for 180s or an HQ kill. Copy a match code from setup or pause. Paste it into the Match code field and press Enter to recreate all settings.</p><p><b>Field keys</b> · U quick save · L twice to load quick save · X latest alert · I cycle idle fighters · Double-tap a group number to centre it. Missions checkpoint every minute. Hover crystals for income and spending over the last minute. Weather lasts 30s after a 10s warning.</p><p><b>Divided Frontiers</b> · Capture a white relay with ground troops for six uncontested seconds. Hold it for income, sight and forward construction. Crystals regenerate 62s after depletion. On river maps, orbital strikes and carpet bombs destroy the outer bridges for 55s. Engineers within 125 accelerate repairs sixfold.</p><p>Press K for music, effects and reduced motion. Press Z to unlock your faction project. J activates the power. Train the unique unit through the Units panel after building a factory. Coalition armour and heavy guns favour a siege. Directorate speed and disruption favour raids.</p><p><b>Arms Race</b> · Choose Build → Advanced and place a research lab. Z opens the paused research tree. Work resumes after returning to battle. Power and a functioning lab are required. Completed research survives lab loss.</p><p>Build an uplink and research a matching project. Z lets you target anywhere, including via the map. Weapons share a cooldown. A new uplink takes 25s to charge. Click an incoming warning to jump to the target. Move troops outside the marked area before impact.</p><p>Gunships fly over terrain. Use flak towers, rockets and riflemen to counter them. Radar detects cloaked tanks within 130, or across its full sight with Pulse radar.</p><p>Destroy the rival HQ in the northeast. Defend your base in the southwest. The clock starts with your first field order or purchase.</p><p>Drag to select troops. Right-click to move, attack an enemy or send a harvester to crystals. Press A then click to fight along the way. Shift queues up to 24 extra orders. Double-click selects matching units in view. Shift-click adds or removes troops. S stops orders.</p><p><b>C</b> cycles formation for the next order. <b>B</b> matches the slowest unit’s pace for the next moves. <b>M</b> moves without firing. <b>P</b> patrols between here and your click. <b>G</b> guards a friendly target. <b>D</b> holds position. S clears standing orders. A queued order follows the next patrol leg, guard rendezvous or crystal delivery.</p><p><b>V</b> cycles stances. Defensive fires in range. Aggressive pursues nearby targets when idle. Passive only fires on explicit attack orders. At 2 and 5 kills units gain 15% base health and damage per promotion.</p><p> Ctrl + number saves a group. Number recalls it. F selects all combat units.</p><p>Harvesters work automatically. Build a factory for armour. Place structures near your base. Low power slows training and turret fire. Select a damaged building to repair it for one crystal per 6 HP. Select a producer and right-click to set a rally point. Click a queued unit to cancel, or right-click it to move it to the front. Sell buildings for up to half cost based on health.</p><p>Enemy scouts report what they see. Intercept them before they find your economy. Check the enemy operations log after the battle.</p><p>Move the pointer to a battlefield edge to pan. Arrow keys, the map and middle drag also work. Scroll the wheel to zoom. H returns home. Tab switches panels. Space opens the pause menu for local saves and the Edge scroll toggle. Click the speed display or use − and + to change speed.</p>':
  '<p>'+(ended?(war.rule===2?'Last Stand · '+war.cleared+' waves cleared':war.dom?'Relay control decided the battle':ended==='Victory'?'Enemy headquarters destroyed.':'Your headquarters fell.')+' &nbsp; '+$('clock').textContent:orders64())+(war.code?'<br><small>Match code · '+war.code+'</small>':'')+'</p>'+(ended?battleReport()+debrief():'')+'<button id=warMenu>Campaign</button><button id=configure>New skirmish</button><div class=row style="gap:8px"><button id=saveMenu>Save / Load</button><button id=edge>Edge scroll</button></div><button id=guide>Field manual</button>')+(ended&&!manual?'':'<button class=on id=resume>'+(ended?'Back':'Resume')+'</button>')
  if(!manual){
@@ -2592,13 +2592,13 @@ function buttons(e,action){
  }
 }
 function orderLabel(e){
- if(e.off>time)return 'EMP · '+Math.ceil(e.off-time)+'s'
- if(e.t===18&&weather===3||e.off>time)return 'Offline'
+ if(e.off>time)return e.off===Infinity?'Offline':'EMP · '+Math.ceil(e.off-time)+'s'
+ if(e.t===18&&weather===3)return 'Offline'
  if(e.t===18)return 'Uplink · '+(labs[0].charge?chargeTime(0)+'s':'Charged')
  if(e.t===23&&hidden(e)&&sel.length===1)return 'Cloaked · '+ranks[e.rank||0]
  if(e.t===13&&labs[0].job)return projects[labs[0].job.i][0]+' · '+Math.ceil(labs[0].job.left)+'s'
  if(e.t===7&&!e.hold&&e.deposit?.capacity)return 'Crystals · '+e.deposit.stock+' loads left'
- if(!e.speed)return e.rally?'Rally point set':e.t===0?'1.0 · '+houses[faction]:''
+ if(!e.speed)return e.rally?'Rally point set':e.t===0?'1.0.1 · '+houses[faction]:''
  let name=e.fixed?'Holding':e.cmd?.kind|| (e.t===7&&!e.hold?'Mining':e.target?'Engaging':e.d?'Moving':'Ready')
  return name+(e.todo?.length?' +'+e.todo.length:'')+(sel.length===1&&e.range?' · '+ranks[e.rank||0]+' · '+(e.kills||0)+' kills':'')
 }
