@@ -28,7 +28,7 @@ A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies 
 | Night Shift | 10.6 KiB | about 275 |
 | Dungeon Descent | 12.9 KiB | about 225 |
 | Dungeon Descent 64K | 27.8 KiB | about 105 |
-| Iron Frontier 64 | 62.5 KiB | about 47 |
+| Iron Frontier 64 | 62.6 KiB | about 47 |
 
 The five browser games add up to about 118 KiB, so one photo has room for about 24 copies of all five.
 
@@ -64,7 +64,7 @@ Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
 
 **[Play Iron Frontier 64](https://arcade.octonion.io/#iron-frontier-64)** · [Source and field guide](https://github.com/EdwardAThomson/iron-frontier-64)
 
-The arcade uses the standalone [v1.0.1 game](https://github.com/EdwardAThomson/iron-frontier-64/tree/c8808c6866319e01b24c3e909fc5819272b74d31). To update it, copy the new release’s `index.html` to `public/iron-frontier-64/` and check its ZIP size against the gallery label.
+The arcade uses the standalone [v1.0.2 game](https://github.com/EdwardAThomson/iron-frontier-64/tree/6d80641c8fe6c38aa151597d426d3cf448623f4a). To update it, copy the new release’s `index.html` to `public/iron-frontier-64/` and check its ZIP size against the gallery label.
 
 ## Deployment
 

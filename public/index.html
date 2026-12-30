@@ -76,7 +76,7 @@ const games=[
  ['race','Night Shift','Racing','10.6 KiB','← → or hold either side to steer • P pause • M sound'],
  ['dungeon','Dungeon Descent','Dungeon','12.9 KiB','Keyboard and mouse required. Click to start • WASD move • Mouse aim • Hold Shift for fine aim • Click fire • Esc release mouse'],
  ['dungeon-64k','Dungeon Descent 64K','Dungeon','27.8 KiB','Keyboard and mouse • Click to start • WASD move • Mouse aim • Click fire'],
- ['iron-frontier-64','Iron Frontier 64','Strategy','62.5 KiB','Keyboard and mouse • Drag to select • Right-click to move or attack • Space to pause'],
+ ['iron-frontier-64','Iron Frontier 64','Strategy','62.6 KiB','Keyboard and mouse • Drag to select • Right-click to move or attack • Space to pause'],
  ['flight','Air Mail','Flight','4.8 KiB','Fly through five rings in order. Steer with ← → or hold either side.'],
  ['circuit','Palm Circuit','CastlePalm','7.1 KiB','Drive with ↑, brake with ↓, steer with ← → or use the buttons. Follow the gold marker.']
 ]
@@ -108,7 +108,7 @@ function openGame(){
  document.title=item?item[1]+' · Octonion Arcade':'Octonion Arcade'
  if(!item)return
  const frame=document.createElement('iframe')
- frame.title=item[1];frame.src=item[0]+'/';frame.allow='autoplay; fullscreen'
+ frame.title=item[1];frame.src=item[0]+'/'+(item[0]==='iron-frontier-64'?'?v=1.0.2':'');frame.allow='autoplay; fullscreen'
  document.querySelector('#nameplate').textContent=item[1]
  document.querySelector('#help').textContent=item[4]
  frame.onload=()=>frame.focus()
