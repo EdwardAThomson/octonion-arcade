@@ -28,9 +28,9 @@ A typical 12-megapixel phone photo takes up about 3 MB. This is how many copies 
 | Night Shift | 10.6 KiB | about 275 |
 | Dungeon Descent | 12.9 KiB | about 225 |
 | Dungeon Descent 64K | 27.8 KiB | about 105 |
-| Iron Frontier 64 | 62.6 KiB | about 47 |
+| Iron Frontier 64 | 61.3 KiB | about 47 |
 
-The five browser games add up to about 118 KiB, so one photo has room for about 24 copies of all five.
+The five browser games add up to about 117 KiB, so one photo has room for about 25 copies of all five.
 
 Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
 \* The cartridge alone. Palm Circuit also needs the shared CastlePalm runtime, which brings it to about 556 KiB zipped, or five copies per photo.
@@ -64,7 +64,7 @@ Browser game sizes are for the whole game, zipped: code, graphics and sound.<br>
 
 **[Play Iron Frontier 64](https://arcade.octonion.io/#iron-frontier-64)** · [Source and field guide](https://github.com/EdwardAThomson/iron-frontier-64)
 
-The arcade uses the standalone [v1.0.2 game](https://github.com/EdwardAThomson/iron-frontier-64/tree/6d80641c8fe6c38aa151597d426d3cf448623f4a). To update it, copy the new release’s `index.html` to `public/iron-frontier-64/` and check its ZIP size against the gallery label.
+The arcade uses the standalone [v1.0.3 game](https://github.com/EdwardAThomson/iron-frontier-64/blob/main/Iron-Frontier-64-v1.0.3.zip). To update it, copy the new release’s `index.html` to `public/iron-frontier-64/` and check its ZIP size against the gallery label.
 
 ## Deployment
 
