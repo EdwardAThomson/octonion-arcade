@@ -2707,7 +2707,7 @@ onmousemove=e=>{
  if(!edge||paused||atTitle||e.target!==field||e.buttons||drag||pan)return stopScroll()
  let x=e.clientX,y=e.clientY-field.offsetTop
  if(x<0||y<0||x>=w||y>=h)return stopScroll()
- let axis=(p,n)=>clamp((p-n+24)/18,0,1)-clamp((24-p)/18,0,1)
+ let axis=(p,n)=>clamp((p-n+48)/36,0,1)-clamp((48-p)/36,0,1)
  scrollXdir=axis(x,w);scrollYdir=axis(y,h)
 }
 document.onmouseleave=stopScroll
